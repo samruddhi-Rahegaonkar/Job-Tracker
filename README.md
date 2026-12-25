@@ -143,4 +143,26 @@ _Add screenshots here._
 
 ## AI development experience (Code0)
 
-_Add 3–5 tasks: what I asked, how it helped, what I verified, and the outcome._
+### 1. Enhance the job tracker
+- **What I asked:** Improve the tracker with a dashboard, sorting, CSV export, UI polish, and backend improvements.
+- **How AI helped:** Added dashboard metrics, server-side filtering and pagination, sorting, CSV export, and a responsive, more accessible interface.
+- **What I verified:** Ran all six server tests and built the frontend for production.
+- **Outcome:** The app now supports the requested enhancements while retaining its shared-list model.
+
+### 2. Make CSV export and list queries reliable
+- **What I asked:** Include export and backend query improvements as part of the enhancement.
+- **How AI helped:** Added bounded pagination, safe search handling, filtered exports, and CSV escaping with spreadsheet-formula neutralization.
+- **What I verified:** Added and ran tests for query parsing, search escaping, and CSV output.
+- **Outcome:** Users can export matching applications across pages, and malformed query values are handled with safe defaults.
+
+### 3. Run the application
+- **What I asked:** Start the job tracker locally.
+- **How AI helped:** Started the Vite frontend and checked the API connection.
+- **What I verified:** Confirmed the frontend responds with HTTP 200. The API could not connect because MongoDB Atlas did not allow this machine's IP.
+- **Outcome:** The frontend was available at `http://127.0.0.1:5173/`; API features require allowing the current IP in Atlas Network Access and restarting the server.
+
+### 4. Document the app
+- **What I asked:** Add a flowchart and explain every feature in the README.
+- **How AI helped:** Documented the application workflow, request architecture, features, API parameters, and local setup.
+- **What I verified:** Checked the setup instructions against the Vite proxy and server configuration, including the required API port.
+- **Outcome:** The README now explains the app's behavior and how to run it locally.
