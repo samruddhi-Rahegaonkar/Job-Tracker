@@ -1,0 +1,7 @@
+{
+  "name": "job-tracker-server",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "node --watch --env-file=.env server.js", "test": "node --test" },
+  "dependencies": { "express": "^5.1.0", "mongoose": "^8.9.0" }
+}
