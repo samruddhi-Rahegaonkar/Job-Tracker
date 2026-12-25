@@ -140,6 +140,10 @@ npm test
 ## Screenshots
 
 _Add screenshots here._
+<img width="1280" height="721" alt="Screenshot 2026-12-25 at 1 21 40 PM" src="https://github.com/user-attachments/assets/1874c8e3-140c-4fe1-903d-f1f82646ab6a" />
+<img width="1280" height="721" alt="Screenshot 2026-12-25 at 1 21 47 PM" src="https://github.com/user-attachments/assets/ade50916-1259-4fcc-82fb-4228055b2a70" />
+<img width="1280" height="721" alt="Screenshot 2026-12-25 at 1 21 55 PM" src="https://github.com/user-attachments/assets/19adae20-a40f-4d1d-8ee1-d0e249603cd6" />
+
 
 ## AI development experience (Code0)
 
