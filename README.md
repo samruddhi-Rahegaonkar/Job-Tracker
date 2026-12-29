@@ -1,28 +1,31 @@
 # Job Application Tracker
 
-A full-stack app for organizing job and internship applications. Track each opportunity, move it through the hiring process, and keep deadlines and notes close at hand.
+A full-stack application for organizing job and internship applications. Track opportunities, manage their progress through the hiring process, and keep deadlines and notes in one place.
 
 ## Features
 
-### Application management
-- **Create applications:** Record the company and role, choose a status, and optionally add a deadline and notes. Company and role are required.
-- **Edit applications:** Load an existing application into the form, update its details, and save or cancel the edit.
-- **Delete applications:** Remove an application after confirming the action.
+### Application Management
+
+- **Create applications:** Record company and role, select a status, and optionally add a deadline and notes. Company and role are required.
+- **Edit applications:** Load existing application details into the form and save or cancel changes.
+- **Delete applications:** Remove applications after confirming the action.
 - **Inline status updates:** Change an application's status directly from its list row.
-- **Validation and errors:** Company and role are limited to 80 characters; notes are limited to 500. The form and API validate input, and readable API errors are shown in the interface.
+- **Validation and error handling:** Company and role are limited to 80 characters, while notes are limited to 500 characters. Both frontend and backend validate inputs, and readable API errors are displayed.
 
-### Find and organize applications
-- **Search:** Search company and role names. Search is case-insensitive and runs on the server.
-- **Status filters:** Filter by All, Applied, Assessment, Interview, Offer, or Rejected. Each filter shows the count for that status across the complete application list.
+### Find and Organize Applications
+
+- **Search:** Search company and role names using case-insensitive server-side search.
+- **Status filters:** Filter by All, Applied, Assessment, Interview, Offer, or Rejected. Each filter displays the count across the complete application list.
 - **Sorting:** Sort by most recently added, nearest deadline, or company name. Applications without deadlines appear after dated applications when sorting by deadline.
-- **Pagination:** Results are fetched from the server 10 at a time. Search, status filters, and sorting apply across all pages; changing any of them returns to the first page.
+- **Pagination:** Fetch results from the server 10 at a time. Search, filters, and sorting apply across all pages. Changing these options returns to the first page.
 
-### Dashboard and export
-- **Application overview:** See total applications, interview-stage applications, offers, and deadlines due within the next seven days. These totals describe the complete list, not just the current page or filter.
-- **CSV export:** Download all applications matching the current search and status filter, in the selected sort order. Export includes company, role, status, deadline, notes, and creation date. CSV fields are quoted and formula-like values are neutralized for safer spreadsheet use.
+### Dashboard and Export
+
+- **Application overview:** View total applications, interview-stage applications, offers, and deadlines due within the next seven days. Dashboard totals represent the complete list rather than only the current page or filter.
+- **CSV export:** Download all applications matching the current search and status filter, in the selected sort order. Exports include company, role, status, deadline, notes, and creation date. CSV fields are quoted and formula-like values are neutralized for safer spreadsheet use.
 - **Responsive interface:** The layout adapts to narrow screens and includes keyboard focus indicators, accessible control labels, and status messages.
 
-## Application flow
+## Application Flow
 
 ```mermaid
 flowchart TD
@@ -46,7 +49,7 @@ flowchart TD
     M --> C
 ```
 
-## Request architecture
+## Request Architecture
 
 ```mermaid
 flowchart LR
@@ -62,27 +65,33 @@ flowchart LR
     Proxy --> Browser
 ```
 
-The Vite proxy forwards `/api` requests to the Express server during local development. Express routes validate and query the Mongoose model, which reads and writes application documents in MongoDB.
+The Vite proxy forwards `/api` requests to the Express server during local development. Express routes validate requests and query the Mongoose model, which reads and writes application documents in MongoDB.
 
-## Tech stack
+## Tech Stack
 
-- **Frontend:** React 19 and Vite
-- **Backend:** Node.js and Express 5
-- **Persistence:** MongoDB and Mongoose
+| Layer | Technologies |
+|---|---|
+| Frontend | React 19, Vite 6 |
+| Backend | Node.js, Express 5 |
+| Database | MongoDB |
+| ODM | Mongoose |
+| Testing | Node.js built-in test runner |
 
-## API
+## API Reference
+
+Base path: `/api/applications`
 
 | Method | Endpoint | Purpose |
 |---|---|---|
 | `GET` | `/api/applications?status=&q=&page=&limit=&sort=` | Return a page of applications and the complete-list dashboard summary |
 | `GET` | `/api/applications/export.csv?status=&q=&sort=` | Download all applications matching the search and status filter |
 | `POST` | `/api/applications` | Create an application |
-| `PUT` | `/api/applications/:id` | Update an application, including an inline status change |
+| `PUT` | `/api/applications/:id` | Update an application, including inline status changes |
 | `DELETE` | `/api/applications/:id` | Delete an application |
 
-List query parameters:
+### List Query Parameters
 
-| Parameter | Values | Default / behavior |
+| Parameter | Values | Default / Behavior |
 |---|---|---|
 | `status` | `Applied`, `Assessment`, `Interview`, `Offer`, `Rejected` | Omit for all statuses |
 | `q` | Search text | Omit for no search |
@@ -90,83 +99,162 @@ List query parameters:
 | `limit` | Positive integer | `10`, capped at `100` |
 | `sort` | `newest`, `deadline`, `company` | `newest` |
 
-The list response contains `items`, `total`, `page`, `limit`, `pages`, and `summary`. The summary includes the total count per status and the number of deadlines due within seven days.
+The list response contains `items`, `total`, `page`, `limit`, `pages`, and `summary`. The summary includes total counts per status and the number of deadlines due within seven days.
 
-## Run locally
+## Run Locally
 
-Requires Node.js 20.19 or later and MongoDB, either local or MongoDB Atlas.
+### Prerequisites
 
-1. Install server dependencies and create the environment file:
+- Node.js 20.19 or later
+- npm
+- MongoDB, either locally installed or through MongoDB Atlas
 
-   ```sh
-   cd server
-   npm install
-   cp .env.example .env
-   ```
+### 1. Clone the Repository
 
-2. Edit `server/.env`:
-   - Set `PORT=5001` to match the Vite API proxy.
-   - Set `MONGO_URI` to your local MongoDB connection string or Atlas connection string.
-   - For Atlas, ensure your current IP is allowed in the cluster's Network Access settings.
+```bash
+git clone https://github.com/samruddhi-Rahegaonkar/Job-Tracker.git
+cd Job-Tracker
+```
 
-3. Start the API:
+### 2. Configure the Backend
 
-   ```sh
-   npm run dev
-   ```
+```bash
+cd server
+npm install
+cp .env.example .env
+```
 
-4. In a second terminal, install frontend dependencies and start Vite:
+Edit `server/.env`:
 
-   ```sh
-   cd client
-   npm install
-   npm run dev
-   ```
+```env
+PORT=5001
+MONGO_URI=your_mongodb_connection_string
+```
 
-5. Open <http://localhost:5173/>.
+Replace the MongoDB connection string with your local MongoDB URI or MongoDB Atlas connection string.
 
-Run server tests with:
+For MongoDB Atlas, ensure your current IP address is allowed in the cluster's Network Access settings.
 
-```sh
+### 3. Start the Backend
+
+```bash
+npm run dev
+```
+
+The backend runs on:
+
+`http://localhost:5001`
+
+### 4. Start the Frontend
+
+Open another terminal from the project root:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+### 5. Open the Application
+
+Visit:
+
+`http://localhost:5173/`
+
+## Testing
+
+The backend uses Node.js's built-in test runner.
+
+Run the server tests:
+
+```bash
 cd server
 npm test
 ```
 
-## Known limitations
+Build the frontend for production:
 
-- There are no user accounts; everyone connected to the same database shares one application list.
-- Automated tests cover the model and query/export helpers, but not live API routes.
+```bash
+cd client
+npm run build
+```
+
+The automated tests cover the model and query/export helper logic. Live API route integration tests are not currently included.
+
+## Known Limitations
+
+- **No user accounts:** Everyone connected to the same database shares one application list.
+- **No authentication:** Individual application data is not separated by user.
+- **Limited integration testing:** Automated tests cover the model and query/export helpers, but not live API routes.
+- **MongoDB dependency:** Database-backed functionality requires a working MongoDB connection.
 
 ## Screenshots
 
-_Add screenshots here._
-<img width="1280" height="721" alt="Screenshot 2026-12-25 at 1 21 40 PM" src="https://github.com/user-attachments/assets/1874c8e3-140c-4fe1-903d-f1f82646ab6a" />
-<img width="1280" height="721" alt="Screenshot 2026-12-25 at 1 21 47 PM" src="https://github.com/user-attachments/assets/ade50916-1259-4fcc-82fb-4228055b2a70" />
-<img width="1280" height="721" alt="Screenshot 2026-12-25 at 1 21 55 PM" src="https://github.com/user-attachments/assets/19adae20-a40f-4d1d-8ee1-d0e249603cd6" />
+### Application Dashboard
 
+![Dashboard Screenshot](https://github.com/user-attachments/assets/1874c8e3-140c-4fe1-903d-f1f82646ab6a)
 
-## AI development experience (Code0)
+### Application Management
 
-### 1. Enhance the job tracker
+![Application Management Screenshot](https://github.com/user-attachments/assets/ade50916-1259-4fcc-82fb-4228055b2a70)
+
+### Search and Filtering
+
+![Search and Filtering Screenshot](https://github.com/user-attachments/assets/19adae20-a40f-4d1d-8ee1-d0e249603cd6)
+
+## AI Development Experience (Code0)
+
+Code0 was used as an AI-assisted development tool during the development, enhancement, and review of Job Tracker.
+
+The following activities describe how AI assistance contributed to the project and how the resulting work was verified.
+
+### 1. Application Enhancements
+
 - **What I asked:** Improve the tracker with a dashboard, sorting, CSV export, UI polish, and backend improvements.
-- **How AI helped:** Added dashboard metrics, server-side filtering and pagination, sorting, CSV export, and a responsive, more accessible interface.
-- **What I verified:** Ran all six server tests and built the frontend for production.
-- **Outcome:** The app now supports the requested enhancements while retaining its shared-list model.
+- **How Code0 helped:** Assisted with dashboard metrics, server-side filtering and pagination, sorting, CSV export, and responsive interface improvements.
+- **Independent verification:** Ran the server test suite and built the frontend for production.
+- **Outcome:** Expanded the tracker with application management and reporting capabilities while retaining its shared-list model.
 
-### 2. Make CSV export and list queries reliable
-- **What I asked:** Include export and backend query improvements as part of the enhancement.
-- **How AI helped:** Added bounded pagination, safe search handling, filtered exports, and CSV escaping with spreadsheet-formula neutralization.
-- **What I verified:** Added and ran tests for query parsing, search escaping, and CSV output.
-- **Outcome:** Users can export matching applications across pages, and malformed query values are handled with safe defaults.
+### 2. Reliable CSV Export and List Queries
 
-### 3. Run the application
-- **What I asked:** Start the job tracker locally.
-- **How AI helped:** Started the Vite frontend and checked the API connection.
-- **What I verified:** Confirmed the frontend responds with HTTP 200. The API could not connect because MongoDB Atlas did not allow this machine's IP.
-- **Outcome:** The frontend was available at `http://127.0.0.1:5173/`; API features require allowing the current IP in Atlas Network Access and restarting the server.
+- **What I asked:** Review and improve the application listing and export functionality.
+- **How Code0 helped:** Assisted with bounded pagination, safe search handling, filtered exports, and CSV escaping with spreadsheet-formula neutralization.
+- **Independent verification:** Added and ran tests covering query parsing, search escaping, and CSV output.
+- **Outcome:** Users can export matching applications across pages, while invalid query values are handled with safe defaults.
 
-### 4. Document the app
-- **What I asked:** Add a flowchart and explain every feature in the README.
-- **How AI helped:** Documented the application workflow, request architecture, features, API parameters, and local setup.
-- **What I verified:** Checked the setup instructions against the Vite proxy and server configuration, including the required API port.
-- **Outcome:** The README now explains the app's behavior and how to run it locally.
+### 3. Local Application Execution and Debugging
+
+- **What I asked:** Start the application locally and check the frontend and backend connectivity.
+- **How Code0 helped:** Assisted with running the Vite frontend and checking API connectivity.
+- **Independent verification:** Confirmed that the frontend returned HTTP 200. The backend could not connect to MongoDB Atlas because the machine's IP address was not allowed.
+- **Outcome:** The frontend was accessible at `http://127.0.0.1:5173/`. Database-backed API functionality requires allowing the current IP in Atlas Network Access and restarting the server.
+
+### 4. Technical Documentation
+
+- **What I asked:** Document the application's features, workflows, architecture, API parameters, and setup instructions.
+- **How Code0 helped:** Assisted in preparing the application flowchart, request architecture diagram, feature descriptions, API documentation, and local setup instructions.
+- **Independent verification:** Checked the setup instructions against the Vite proxy and server configuration, including the required API port.
+- **Outcome:** The README provides an overview of the application architecture, functionality, and local execution process.
+
+### Independent Review and Verification
+
+AI-generated suggestions and code changes were reviewed against the existing implementation. Relevant test results, frontend build output, and application behavior were checked before accepting changes.
+
+Code0 served as a development assistant; implementation decisions and final verification remained my responsibility.
+
+## Future Improvements
+
+- Add authentication and individual user accounts.
+- Introduce API route integration tests.
+- Add reminders for upcoming application deadlines.
+- Improve application analytics and reporting.
+
+## Author
+
+**Samruddhi R. Rahegaonkar**
+
+- GitHub: [samruddhi-Rahegaonkar](https://github.com/samruddhi-Rahegaonkar)
+
+---
+
+*Built to make job and internship application tracking simpler and more organized.*
